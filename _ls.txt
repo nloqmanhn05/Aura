@@ -1,0 +1,8 @@
+.gitignore
+design.md
+index.html
+logic.js
+logo-lime.png
+README.md
+script.js
+style.css
