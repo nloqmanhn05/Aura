@@ -22,6 +22,23 @@ No build step, no dependencies, no backend. Plain HTML, CSS and JavaScript. Your
 
 Example on RM3,000 with 50/30/20: RM1,500 needs, RM900 wants, RM600 savings or debt.
 
+## Plan hub
+
+From the calculator, **Plan, track and set goals** opens four tabs. Everything is saved in your browser (`localStorage`) and **Reset all data** clears it.
+
+| Tab | What it does |
+| --- | --- |
+| **Plan** | Several income sources (monthly, every 2 weeks, weekly, or irregular averaged over past months). View the split per month, 2 weeks or week, and updates as you type. Pin fixed costs such as rent to a slice. A custom split editor with sliders that always total 100%. |
+| **Track** | Enter what you spent or saved this month per slice and see what is left or over. |
+| **Goals** | Emergency fund target (3 or 6 months of needs), savings goals with a finish date, and a debt payoff planner (avalanche or snowball). |
+| **Compare** | Two rules side by side in RM, with the difference per category. |
+
+Extra rules: 70/20/10, 80/20 and Custom. The quiz still recommends between 50/30/20 and 60/25/10/5; pick the others with the rule buttons in the hub.
+
+## Theme
+
+The app starts in dark mode. The sun/moon icon in the top-right of every screen switches between light and dark. Your choice is saved on this device (`aura.theme`) and is kept when you use **Reset all data**. Light mode uses its own sky-blue palette built on `#15A5E8`; the logo keeps its original lime colour on a navy tile.
+
 ## Run locally
 
 Open `Index.html` in a browser. That's it.
@@ -38,6 +55,7 @@ npx serve .
 Index.html      Page shell, fonts, loads style.css and script.js
 style.css       Design tokens, components, responsive layout (mobile + desktop)
 script.js       Rules, questions, scoring and screen rendering
+logic.js        Pure calculations (income, split, rebalance, goals, debt payoff)
 design.md       Design notes
 logo-lime.png   Brand app logo (lime vector mark)
 ```

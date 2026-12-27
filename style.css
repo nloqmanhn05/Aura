@@ -1500,3 +1500,754 @@ input[type="number"]::-webkit-inner-spin-button {
     border-color: var(--gray-500);
   }
 }
+/* ==========================================================================
+   14. Plan Hub (plan / track / goals / compare)
+   ========================================================================== */
+:root {
+  color-scheme: dark;
+  --warn: #FF8A80;
+}
+
+/* Hub screen width and side margins: 16px on small phones up to 48px on desktop */
+.app.wide {
+  --hub-gutter: clamp(16px, 4vw, 48px);
+  --hub-pad: clamp(14px, 1.2vw + 10px, 24px);
+  --hub-inset: clamp(10px, 0.8vw + 6px, 16px);
+  max-width: 1200px;
+  margin-inline: auto;
+  padding-left: max(var(--hub-gutter), env(safe-area-inset-left));
+  padding-right: max(var(--hub-gutter), env(safe-area-inset-right));
+}
+
+.hub {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: var(--gap-section);
+  min-width: 0;
+}
+
+.hub-top {
+  margin: 0;
+}
+
+.hub .top h2 {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* Rule picker: wraps instead of being cut off at the screen edge */
+.picks {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--gap-tight);
+}
+
+@media (min-width: 480px) {
+  .picks {
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+  }
+}
+
+.pick {
+  min-width: 0;
+  white-space: nowrap;
+  min-height: 44px;
+  padding: 0 var(--space-3);
+  border: 1.5px solid var(--ink-600);
+  border-radius: var(--r-pill);
+  background: transparent;
+  color: var(--text);
+  font: inherit;
+  font-size: var(--fs-body-s);
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.pick[aria-pressed="true"] {
+  background: var(--lime-500);
+  border-color: var(--lime-500);
+  color: var(--on-lime);
+}
+
+.tabs {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: var(--gap-micro);
+  padding: 4px;
+  border-radius: var(--r-pill);
+  background: var(--ink-900);
+}
+
+.tab {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  border: 0;
+  border-radius: var(--r-pill);
+  background: transparent;
+  color: var(--muted);
+  font: inherit;
+  font-size: 1.25rem;
+  cursor: pointer;
+  transition: background 0.18s, color 0.18s;
+}
+
+.tab .ic {
+  font-size: 1.25em;
+}
+
+.tab[aria-selected="true"] {
+  background: var(--ink-800);
+  color: var(--lime-500);
+}
+
+#tab-body {
+  display: flex;
+  flex-direction: column;
+  gap: var(--gap-section);
+  min-width: 0;
+}
+
+/* Layout */
+.hub-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--gap-section);
+}
+
+.hub-col {
+  display: flex;
+  flex-direction: column;
+  gap: var(--gap-section);
+  min-width: 0;
+}
+
+.card-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr));
+  gap: var(--gap-section);
+}
+
+@media (min-width: 860px) {
+  .hub-grid.two {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    align-items: start;
+  }
+
+  .hub-col.sticky {
+    position: sticky;
+    top: 0;
+  }
+}
+
+/* Cards, items and fields */
+.card {
+  display: flex;
+  flex-direction: column;
+  gap: var(--gap-stack);
+  min-width: 0;
+  padding: var(--hub-pad);
+  border-radius: var(--r-card);
+  background: var(--fade-card);
+}
+
+.card h3 {
+  margin: 0;
+  font-size: var(--fs-title-s);
+}
+
+/* Card title with icon buttons on the right */
+.card-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--gap-tight);
+  min-height: 44px;
+}
+
+.card-head h3,
+.card-head p {
+  min-width: 0;
+}
+
+.card-acts {
+  display: flex;
+  flex: none;
+  gap: var(--gap-micro);
+}
+
+.hint {
+  margin: 0;
+  font-size: var(--fs-body-s);
+}
+
+.item {
+  display: flex;
+  flex-direction: column;
+  gap: var(--gap-tight);
+  min-width: 0;
+  padding: var(--hub-inset);
+  border: 1px solid var(--ink-800);
+  border-radius: 16px;
+  background: var(--ink-900);
+}
+
+.item-head {
+  display: flex;
+  align-items: center;
+  gap: var(--gap-tight);
+}
+
+.item-head .fld {
+  flex: 1;
+  min-width: 0;
+}
+
+/* Field rows follow the width of their card, not the screen */
+.item,
+.card {
+  container-type: inline-size;
+}
+
+.item-fields {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--gap-tight);
+}
+
+/* Three fields: 2 + 1 full-width on narrow cards, one row when there is room */
+.item-fields.three> :last-child {
+  grid-column: 1 / -1;
+}
+
+@container (min-width: 420px) {
+  .item-fields.three {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .item-fields.three> :last-child {
+    grid-column: auto;
+  }
+}
+
+@container (max-width: 200px) {
+  .item-fields {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+.mini {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 0;
+}
+
+.mini>span {
+  margin-left: var(--space-2);
+  font-size: var(--fs-caption);
+  color: var(--muted);
+}
+
+.fld {
+  width: 100%;
+  min-width: 0;
+  min-height: 44px;
+  padding: 0 var(--space-3);
+  text-overflow: ellipsis;
+  border: 1.5px solid var(--ink-600);
+  border-radius: 14px;
+  background: var(--ink-950);
+  color: var(--text);
+  font: inherit;
+  font-size: var(--fs-body-m);
+}
+
+select.fld:focus-visible {
+  outline: 2px solid var(--lime-500);
+  outline-offset: 2px;
+}
+
+.amt.sm {
+  gap: 6px;
+  min-height: 44px;
+  padding: 0 var(--space-3);
+  border-radius: 14px;
+  background: var(--ink-950);
+}
+
+.amt.sm b {
+  font-size: var(--fs-body-s);
+}
+
+.amt.sm input {
+  min-height: 40px;
+  padding: 0;
+  font-size: var(--fs-body-m);
+  font-weight: 600;
+}
+
+.icon-btn {
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  border: 0;
+  border-radius: 50%;
+  background: var(--ink-800);
+  color: var(--text);
+  font-size: 1.125rem;
+  cursor: pointer;
+  transition: background 0.18s, color 0.18s, transform 0.15s;
+}
+
+.icon-btn.accent {
+  background: var(--lime-500);
+  color: var(--on-lime);
+}
+
+.icon-btn:disabled {
+  opacity: 0.35;
+  cursor: not-allowed;
+}
+
+.icon-btn:not(:disabled):active {
+  transform: scale(0.94);
+}
+
+.icon-btn.accent:focus-visible {
+  outline-color: var(--text);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .icon-btn:not(:disabled):not(.accent):hover {
+    background: var(--ink-600);
+  }
+
+  .icon-btn.accent:not(:disabled):hover {
+    background: var(--lime-400);
+  }
+
+  .icon-btn.danger:hover {
+    color: var(--warn);
+  }
+
+  .tab[aria-selected="false"]:hover,
+  .pick[aria-pressed="false"]:hover {
+    color: var(--text);
+    border-color: var(--gray-500);
+  }
+}
+
+.btn.sm {
+  min-height: 44px;
+  padding: 8px 14px;
+  font-size: var(--fs-body-s);
+}
+
+.slide {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: center;
+  gap: 4px 8px;
+  font-size: var(--fs-body-s);
+}
+
+.slide output {
+  font-weight: 700;
+  color: var(--lime-500);
+  font-variant-numeric: tabular-nums;
+}
+
+.slide input[type="range"] {
+  grid-column: 1 / -1;
+  width: 100%;
+  min-height: 32px;
+  accent-color: var(--lime-500);
+}
+
+/* Progress meters and status text */
+.meter {
+  height: 10px;
+  overflow: hidden;
+  border-radius: var(--r-pill);
+  background: var(--ink-800);
+}
+
+.meter i {
+  display: block;
+  height: 100%;
+  border-radius: inherit;
+  background: var(--lime-500);
+  transition: width 0.24s var(--ease);
+}
+
+.meter.over i {
+  background: var(--warn);
+}
+
+.meter-text {
+  margin: 0;
+  font-size: var(--fs-body-s);
+  font-variant-numeric: tabular-nums;
+}
+
+.meter-text b {
+  color: var(--text);
+}
+
+.warn,
+.row .n span.warn {
+  color: var(--warn);
+}
+
+.track-head {
+  display: flex;
+  align-items: center;
+  gap: var(--gap-stack);
+}
+
+.track-head b {
+  display: block;
+  font-size: var(--fs-title-s);
+}
+
+.track-head>div>span {
+  font-size: var(--fs-body-s);
+  color: var(--muted);
+}
+
+.toggle {
+  display: flex;
+  gap: 4px;
+  padding: 4px;
+  border-radius: var(--r-pill);
+  background: var(--ink-950);
+}
+
+.tg {
+  flex: 1;
+  min-width: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-height: 44px;
+  padding: 0 var(--space-2);
+  border: 0;
+  border-radius: var(--r-pill);
+  background: transparent;
+  color: var(--muted);
+  font: inherit;
+  font-size: var(--fs-body-s);
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.tg[aria-pressed="true"] {
+  background: var(--lime-500);
+  color: var(--on-lime);
+}
+
+.goal {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.goal b {
+  font-size: var(--fs-body-m);
+}
+
+.payoff {
+  margin: 0;
+  padding-left: 1.25em;
+  color: var(--muted);
+  font-size: var(--fs-body-s);
+}
+
+/* Compare */
+.cmp-rule {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.table-wrap {
+  overflow-x: auto;
+}
+
+table.cmp {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: var(--fs-body-s);
+  font-variant-numeric: tabular-nums;
+}
+
+table.cmp th,
+table.cmp td {
+  padding: var(--space-2) var(--space-1);
+  border-top: 1px solid var(--ink-600);
+  text-align: right;
+  vertical-align: top;
+}
+
+table.cmp thead th {
+  border-top: 0;
+  color: var(--muted);
+  font-weight: 600;
+}
+
+table.cmp th:first-child {
+  text-align: left;
+}
+
+table.cmp tbody th {
+  font-weight: 600;
+}
+
+table.cmp td small {
+  display: block;
+  color: var(--muted);
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+.hub-foot {
+  display: flex;
+  flex-direction: column;
+  gap: var(--gap-tight);
+}
+
+/* Split output (reuses .detail/.row): padding matches the cards, and the
+   rows reflow when the panel is narrow instead of squeezing the text */
+.hub .detail {
+  container-type: inline-size;
+  padding: var(--hub-pad);
+}
+
+.hub .row {
+  grid-template-columns: 40px minmax(0, 1fr) auto;
+  gap: var(--gap-tight) var(--gap-stack);
+}
+
+.hub .row .n span {
+  margin-top: 2px;
+}
+
+@container (max-width: 400px) {
+  .hub .row {
+    grid-template-columns: 40px minmax(0, 1fr);
+    align-items: start;
+  }
+
+  .hub .row .v {
+    grid-column: 2;
+    display: flex;
+    align-items: baseline;
+    gap: 8px;
+    justify-self: start;
+    text-align: left;
+  }
+}
+
+/* Compare table: tighter when the card is narrow */
+@container (max-width: 360px) {
+  table.cmp {
+    font-size: var(--fs-caption);
+  }
+
+  table.cmp th,
+  table.cmp td {
+    padding-inline: 3px;
+  }
+}
+
+@media (max-width: 479px) {
+  .hub .detail-head h2 {
+    font-size: var(--fs-title-s);
+  }
+}
+
+/* Desktop: the shared 1024px rules shrink tokens; keep hub touch targets */
+@media (min-width: 1024px) {
+  .app.wide {
+    padding-top: clamp(16px, 3vh, 32px);
+  }
+}
+
+/* Landscape phones: less vertical space */
+@media (max-height: 480px) and (orientation: landscape) {
+  .hub-col.sticky {
+    position: static;
+  }
+}
+
+@media (prefers-contrast: more) {
+
+  .card,
+  .item,
+  .fld {
+    border-color: var(--gray-500);
+  }
+}
+
+
+/* ==========================================================================
+   15. Light theme (dark is the default; html[data-theme="light"] switches)
+   ========================================================================== */
+
+/* Accent used for text, icons and thin lines. Lime in dark mode, olive in light. */
+:root {
+  --accent-ink: var(--lime-500);
+}
+
+/* Theme button placement on each screen */
+.welcome-top {
+  justify-content: flex-end;
+  margin: 0;
+}
+
+.result-wrap .top h2,
+.split-calc .top h2 {
+  flex: 1;
+  min-width: 0;
+}
+
+.top-acts {
+  display: flex;
+  flex: none;
+  gap: var(--gap-micro);
+}
+
+.theme-btn {
+  flex: none;
+}
+
+@media (min-width: 1024px) {
+  .split-calc .intro .top .theme-btn {
+    width: 40px;
+    height: 40px;
+  }
+}
+
+body {
+  transition: background-color 0.2s, color 0.2s;
+}
+
+/* Light tokens: most of the app follows these automatically */
+:root[data-theme="light"] {
+  color-scheme: light;
+  /* Sky-blue brand fills (replace lime in light mode) */
+  --lime-500: #15A5E8;
+  --lime-400: #47B9EE;
+  --lime-100: #D4EEFB;
+  --on-lime: #06283D;
+  /* Surfaces and text */
+  --ink-950: #F2F8FC;
+  --ink-900: #FFFFFF;
+  --ink-800: #E1EEF7;
+  --ink-600: #BFD6E6;
+  --gray-500: #7F9DB3;
+  --text: #0B1B26;
+  --muted: #4A5E6D;
+  --fade-card: linear-gradient(180deg, #FFFFFF 0%, #EEF5FB 100%);
+  --warn: #C62828;
+  --accent-ink: #0A6E9E;
+  /* Budget slices */
+  --c1: #15A5E8;
+  --c2: #7CCBF3;
+  --c3: #0A6E9E;
+  --c4: #0B2E44;
+}
+
+/* Thin edge so white cards stay visible on the off-white page (no size change) */
+:root[data-theme="light"] :is(.card, .rule, .detail, .why, .rule-info) {
+  box-shadow: inset 0 0 0 1px var(--ink-800);
+}
+
+/* Lime text and icons become olive on light surfaces */
+:root[data-theme="light"] :is(.steps li .ic,
+  .q-ic,
+  .why .ic,
+  .rule-info .ic,
+  .amt b,
+  .row .v span,
+  .slide output,
+  .tab[aria-selected="true"]) {
+  color: var(--accent-ink);
+}
+
+:root[data-theme="light"] .tile {
+  color: var(--accent-ink);
+}
+
+@media (min-width: 1024px) {
+  :root[data-theme="light"] .split-calc .breakdown-grid .row .v span {
+    color: var(--accent-ink);
+  }
+}
+
+/* Accent borders */
+:root[data-theme="light"] :is(.why, .rule-info) {
+  border-left-color: var(--accent-ink);
+}
+
+:root[data-theme="light"] .rule.on {
+  border-color: var(--accent-ink);
+}
+
+/* Keyboard focus stays visible on light surfaces */
+:root[data-theme="light"] :is(button:focus-visible, input:focus-visible, select.fld:focus-visible) {
+  outline-color: var(--text);
+}
+
+:root[data-theme="light"] .amt:focus-within {
+  border-color: var(--accent-ink);
+  box-shadow: 0 0 0 4px rgba(21, 165, 232, 0.25);
+}
+
+/* Progress fills and sliders */
+:root[data-theme="light"] .meter i,
+:root[data-theme="light"] .bar i.on {
+  background: var(--lime-500);
+}
+
+:root[data-theme="light"] .meter.over i {
+  background: var(--warn);
+}
+
+:root[data-theme="light"] .slide input[type="range"] {
+  accent-color: var(--lime-500);
+}
+
+/* Logo keeps its original lime colour, on a navy tile so it stays visible */
+:root[data-theme="light"] .logo {
+  box-sizing: content-box;
+  padding: 10px;
+  border-radius: 22%;
+  background: #06283D;
+}
+
+/* High contrast in light mode */
+@media (prefers-contrast: more) {
+  :root[data-theme="light"] {
+    --muted: #2E3E4A;
+    --fade-card: #FFFFFF;
+    --ink-600: #7F9DB3;
+  }
+}
