@@ -3,7 +3,6 @@
    ========================================================================== */
 
 function renderWelcomeScreen() {
-  const canResume = Boolean(state.resume);
   app.innerHTML = `
     <div class="welcome">
       <div class="hero">
@@ -16,8 +15,7 @@ function renderWelcomeScreen() {
         </ul>
       </div>
       <div class="welcome-actions">
-        ${canResume ? `<button class="btn" id="cont">${icon("arrow_forward")} Continue where you left off</button>` : ""}
-        <button class="btn${canResume ? " ghost" : ""}" id="go">${canResume ? `${icon("refresh")} Start fresh` : `Start ${icon("arrow_forward")}`}</button>
+        <button class="btn" id="go">Start ${icon("arrow_forward")}</button>
         <div class="note">This app is a calculator. Your data stays on your device.</div>
       </div>
     </div>
@@ -27,12 +25,4 @@ function renderWelcomeScreen() {
     state.screen = "result";
     render();
   };
-
-  const cont = document.getElementById("cont");
-  if (cont) {
-    cont.onclick = () => {
-      state.screen = state.resume;
-      render();
-    };
-  }
 }
