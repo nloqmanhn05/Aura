@@ -6,21 +6,6 @@
 (function (root) {
   "use strict";
 
-  // How many pay periods fit in one month.
-  const CYCLES = {
-    monthly: { label: "Monthly", per: "a month", perMonth: 1 },
-    biweekly: { label: "Every 2 weeks", per: "every 2 weeks", perMonth: 26 / 12 },
-    weekly: { label: "Weekly", per: "a week", perMonth: 52 / 12 }
-  };
-
-  // Income source frequencies. "irregular" averages a list of past months.
-  const FREQS = {
-    monthly: "Monthly",
-    biweekly: "Every 2 weeks",
-    weekly: "Weekly",
-    irregular: "Irregular (average)"
-  };
-
   const MAX_MONEY = 1e12;
 
   const round2 = n => Math.round((n + Number.EPSILON) * 100) / 100;
@@ -30,35 +15,6 @@
     const n = parseFloat(String(text ?? "").replace(/[^0-9.\-]/g, ""));
     if (!Number.isFinite(n) || n < 0) return 0;
     return Math.min(n, MAX_MONEY);
-  }
-
-  /** Parse a list such as "2800 3200, 2500" into numbers (last 6 kept, zeros allowed). */
-  function parseList(text) {
-    return String(text ?? "")
-      .split(/[\s,;]+/)
-      .filter(Boolean)
-      .map(t => parseFloat(t))
-      .filter(n => Number.isFinite(n) && n >= 0)
-      .map(n => Math.min(n, MAX_MONEY))
-      .slice(-6);
-  }
-
-  function average(list) {
-    return list.length ? list.reduce((s, n) => s + n, 0) / list.length : 0;
-  }
-
-  /** Monthly equivalent of one income source { raw, freq }. */
-  function sourceMonthly(src) {
-    switch (src.freq) {
-      case "irregular": return average(parseList(src.raw));
-      case "biweekly": return parseMoney(src.raw) * CYCLES.biweekly.perMonth;
-      case "weekly": return parseMoney(src.raw) * CYCLES.weekly.perMonth;
-      default: return parseMoney(src.raw);
-    }
-  }
-
-  function totalMonthly(sources) {
-    return round2(sources.reduce((s, src) => s + sourceMonthly(src), 0));
   }
 
   /**
@@ -77,32 +33,6 @@
         if (left > 0) { out[i] += 1; left -= 1; }
       });
     return out.map(c => c / 100);
-  }
-
-  /**
-   * Set percents[index] to value and share the remainder across the other
-   * entries in proportion to their current size. Result always sums to 100.
-   */
-  function rebalance(percents, index, value) {
-    const v = Math.min(100, Math.max(0, Math.round(value)));
-    const rest = 100 - v;
-    const others = percents.map((_, k) => k).filter(k => k !== index);
-    const oldSum = others.reduce((s, k) => s + percents[k], 0);
-    const out = percents.slice();
-    out[index] = v;
-    let assigned = 0;
-    others.forEach((k, n) => {
-      if (n === others.length - 1) {
-        out[k] = rest - assigned;
-      } else {
-        const share = oldSum > 0
-          ? Math.round((rest * percents[k]) / oldSum)
-          : Math.round(rest / others.length);
-        out[k] = Math.min(share, rest - assigned);
-        assigned += out[k];
-      }
-    });
-    return out;
   }
 
   /** Whole months needed to save `target` from `saved` at `monthly`. */
@@ -183,9 +113,7 @@
   }
 
   const api = {
-    CYCLES, FREQS, round2, parseMoney, parseList, average,
-    sourceMonthly, totalMonthly, splitAmounts, rebalance,
-    monthsToGoal, simulateDebts
+    round2, parseMoney, splitAmounts, monthsToGoal, simulateDebts
   };
 
   if (typeof module !== "undefined" && module.exports) module.exports = api;

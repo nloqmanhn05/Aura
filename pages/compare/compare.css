@@ -1,0 +1,58 @@
+/* ==========================================================================
+   Page Styles: Compare Rules Table
+   ========================================================================== */
+
+.cmp-rule {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.table-wrap {
+  overflow-x: auto;
+}
+
+table.cmp {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: var(--fs-body-s);
+  font-variant-numeric: tabular-nums;
+}
+
+table.cmp th,
+table.cmp td {
+  padding: var(--space-2) var(--space-1);
+  border-top: 1px solid var(--ink-600);
+  text-align: right;
+  vertical-align: top;
+}
+
+table.cmp thead th {
+  border-top: 0;
+  color: var(--muted);
+  font-weight: 600;
+}
+
+table.cmp th:first-child {
+  text-align: left;
+}
+
+table.cmp tbody th {
+  font-weight: 600;
+}
+
+table.cmp td small {
+  display: block;
+  color: var(--muted);
+}
+
+@container (max-width: 360px) {
+  table.cmp {
+    font-size: var(--fs-caption);
+  }
+
+  table.cmp th,
+  table.cmp td {
+    padding-inline: 3px;
+  }
+}

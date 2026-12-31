@@ -1,0 +1,224 @@
+/* ==========================================================================
+   Page Styles: Income Calculator Screen
+   ========================================================================== */
+
+.in {
+  display: flex;
+  flex-direction: column;
+  gap: var(--gap-tight);
+}
+
+.in>span {
+  display: block;
+  margin: 0 0 0 var(--space-2);
+  font-size: var(--fs-body-s);
+  color: var(--muted);
+}
+
+.split-calc .top h2 {
+  flex: 1;
+  min-width: 0;
+}
+
+.split-calc .result-actions {
+  margin-top: auto;
+  padding-top: var(--gap-tight);
+}
+
+@media (min-width: 1024px) {
+  .split-calc {
+    grid-template-columns: minmax(320px, 420px) minmax(0, 1fr);
+    align-items: stretch;
+    max-width: 100%;
+    width: 100%;
+    margin: 0;
+    gap: 0;
+    background: var(--card-bg);
+    border: 1px solid var(--card-border);
+    border-radius: var(--r-card);
+    overflow: hidden;
+  }
+
+  .split-calc .intro {
+    background: transparent;
+    border: 0;
+    border-right: 1px solid var(--card-border);
+    border-radius: 0;
+    padding: var(--card-pad);
+    gap: 12px;
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    box-sizing: border-box;
+  }
+
+  .split-calc .intro .top {
+    margin: 0;
+    gap: var(--space-2);
+  }
+
+  .split-calc .intro h2 {
+    font-size: 1.15rem;
+    margin: 0;
+  }
+
+  .split-calc .in {
+    margin-top: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+  }
+
+  .split-calc .in span {
+    font-size: 0.75rem;
+    margin-left: 2px;
+  }
+
+  .split-calc .amt {
+    padding: 3px 10px;
+    border-radius: 14px;
+  }
+
+  .split-calc .amt b {
+    font-size: 0.95rem;
+  }
+
+  .split-calc .amt input {
+    font-size: 1.35rem;
+    padding: 0;
+  }
+
+  .split-calc .intro .btn {
+    min-height: 40px;
+    padding: 8px 16px;
+    font-size: 0.875rem;
+    margin-top: 4px;
+    flex: none;
+  }
+
+  .split-calc .panel {
+    max-width: none;
+    gap: 12px;
+    padding: var(--card-pad);
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-start;
+    height: 100%;
+  }
+
+  .split-calc .detail {
+    flex: 1;
+    min-height: auto;
+    background: transparent;
+    border: 0;
+    border-radius: 0;
+    padding: 0;
+    gap: 16px;
+  }
+
+  .split-calc .detail .empty {
+    background: transparent;
+    border: 0;
+    min-height: 200px;
+    padding: 16px;
+  }
+
+  .split-calc .detail-head {
+    background: transparent;
+    border: 0;
+    border-radius: 0;
+    padding: 0;
+    gap: 6px;
+  }
+
+  .split-calc .detail-head h2 {
+    font-size: 1.15rem;
+  }
+
+  .split-calc .donut-layout {
+    flex: 1;
+    grid-template-columns: minmax(0, 1fr);
+    justify-items: center;
+    align-items: center;
+    gap: 16px;
+  }
+
+  .split-calc .donut-wrap {
+    width: min(340px, 100%);
+  }
+
+  .split-calc .breakdown-grid {
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+    background: var(--ink-950);
+    border: 1px solid var(--card-border);
+    border-radius: var(--r-item);
+    overflow: hidden;
+    flex: none;
+  }
+
+  .split-calc .breakdown-grid .row {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: center;
+    gap: var(--gap-stack);
+    padding: 12px 16px;
+    background: transparent;
+    border: 0;
+    border-top: 1px solid var(--card-border);
+    border-radius: 0;
+  }
+
+  .split-calc .breakdown-grid .row:first-child {
+    border-top: 0;
+  }
+
+  .split-calc .breakdown-grid .row .n {
+    min-width: 0;
+  }
+
+  .split-calc .breakdown-grid .row .n b {
+    display: block;
+    font-size: 0.9375rem;
+    color: var(--text);
+  }
+
+  .split-calc .breakdown-grid .row .n span {
+    display: block;
+    font-size: 0.8125rem;
+    color: var(--muted);
+    line-height: 1.35;
+    margin-top: 2px;
+  }
+
+  .split-calc .breakdown-grid .row .v {
+    text-align: right;
+    justify-self: end;
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+  }
+
+  .split-calc .breakdown-grid .row .v b {
+    display: block;
+    font-size: 1.125rem;
+    font-weight: 700;
+    color: var(--text);
+    line-height: 1.2;
+  }
+
+  .split-calc .breakdown-grid .row .v span {
+    font-size: 0.75rem;
+    font-weight: 600;
+    color: var(--muted);
+  }
+
+  .split-calc .spacer {
+    display: none;
+  }
+
+  .split-calc .note {
+    padding-top: 0;
+    font-size: 0.75rem;
+  }
+}

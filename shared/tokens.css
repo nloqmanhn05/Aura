@@ -1,0 +1,187 @@
+/* ==========================================================================
+   1. Design Tokens, Reset & Base Typography
+   ========================================================================== */
+:root {
+  color-scheme: dark;
+  --lime-500: #C8FF00;
+  --lime-400: #D6FF4D;
+  --lime-100: #F1FFB8;
+  --ink-950: #0E0E0E;
+  --ink-900: #1A1A1A;
+  --ink-800: #2B2B2B;
+  --ink-600: #4A4A4A;
+  --gray-500: #8C8C8C;
+
+  --text: #FFFFFF;
+  --muted: #A0A0A0;
+  --on-lime: #0E0E0E;
+  --warn: #FF8A80;
+  --accent-ink: var(--lime-500);
+
+  /* Budget slice colors (bright blue ramp, #1447E6 for majority slice) */
+  --c1: #1447E6;
+  --c2: #2B7FFF;
+  --c3: #155DFC;
+  --c4: #51A2FF;
+  --c5: #8EC5FF;
+  --c6: #60A5FA;
+  --c7: #3B82F6;
+  --c8: #93C5FD;
+
+  /* Fluid type scale */
+  --fs-display-xl: clamp(2.25rem, 1.6rem + 2.9vw, 4rem);
+  --fs-display-l: clamp(1.75rem, 1.2rem + 2.5vw, 3.5rem);
+  --fs-title-m: clamp(1.25rem, 1.1rem + 0.7vw, 1.75rem);
+  --fs-title-s: clamp(1rem, 0.95rem + 0.25vw, 1.25rem);
+  --fs-body-m: clamp(0.875rem, 0.85rem + 0.12vw, 1rem);
+  --fs-body-s: clamp(0.75rem, 0.73rem + 0.1vw, 0.875rem);
+  --fs-caption: clamp(0.6875rem, 0.67rem + 0.05vw, 0.75rem);
+
+  /* Spacing & gutters */
+  --space-1: clamp(4px, 0.3vw + 2px, 6px);
+  --space-2: clamp(8px, 0.5vw + 5px, 12px);
+  --space-3: clamp(12px, 0.7vw + 8px, 16px);
+  --space-4: clamp(16px, 1vw + 10px, 24px);
+  --space-5: clamp(24px, 1.5vw + 14px, 40px);
+  --space-6: clamp(32px, 2.5vw + 16px, 64px);
+
+  --screen-margin-h: 12px;
+  --screen-margin-desktop: 16px;
+  --pad-card-v: var(--space-4);
+  --pad-card-h: var(--space-4);
+  --pad-btn-v: var(--space-3);
+  --pad-btn-h: var(--space-4);
+  --pad-pill-v: var(--space-2);
+  --pad-pill-h: var(--space-4);
+
+  --gap-screen: var(--space-5);
+  --gap-section: var(--space-4);
+  --gap-stack: var(--space-3);
+  --gap-tight: var(--space-2);
+  --gap-micro: var(--space-1);
+  --gap-icon-label: 8px;
+  --gap-button-icon: 8px;
+
+  /* Shape & surface tokens */
+  --r-pill: 999px;
+  --r-card: 16px;
+  --r-item: 12px;
+  --r-input: 16px;
+  --r-btn: 16px;
+  --btn-bg: #161616;
+  --btn-hover: #242424;
+  --btn-shadow: none;
+  --card-bg: #161616;
+  --card-border: #2A2A2A;
+  --card-shadow: none;
+  --fade-card: var(--card-bg);
+  --card-pad: clamp(18px, 1.5vw + 12px, 24px);
+  --btn-circle: max(44px, clamp(36px, 2vw + 28px, 48px));
+  --option-h: clamp(56px, 3vw + 44px, 76px);
+  --ease: cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  background: var(--ink-950);
+  color: var(--text);
+  font-family: "Plus Jakarta Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+  font-size: var(--fs-body-m);
+  line-height: 1.45;
+  transition: background-color 0.2s, color 0.2s;
+}
+
+h1,
+h2 {
+  margin: 0;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  text-wrap: balance;
+}
+
+h1 {
+  font-size: var(--fs-display-l);
+  line-height: 1.06;
+}
+
+h2 {
+  font-size: var(--fs-title-m);
+  line-height: 1.15;
+}
+
+p {
+  margin: 0;
+  color: var(--muted);
+}
+
+.app {
+  width: 100%;
+  max-width: 560px;
+  min-height: 100dvh;
+  margin-inline: auto;
+  display: flex;
+  flex-direction: column;
+  gap: var(--gap-screen);
+  padding:
+    max(24px, env(safe-area-inset-top)) max(var(--screen-margin-h), env(safe-area-inset-right)) max(var(--space-5), env(safe-area-inset-bottom)) max(var(--screen-margin-h), env(safe-area-inset-left));
+}
+
+@media (min-width: 1024px) {
+  :root {
+    --fs-display-l: 1.85rem;
+    --fs-title-m: 1.25rem;
+    --fs-title-s: 1rem;
+    --fs-body-m: 0.875rem;
+    --fs-body-s: 0.8125rem;
+    --fs-caption: 0.75rem;
+    --space-1: 4px;
+    --space-2: 8px;
+    --space-3: 12px;
+    --space-4: 16px;
+    --space-5: 20px;
+    --space-6: 28px;
+    --gap-screen: 16px;
+    --gap-section: 12px;
+    --gap-stack: 10px;
+    --gap-tight: 8px;
+    --pad-card-v: 12px;
+    --pad-card-h: 16px;
+    --pad-btn-v: 10px;
+    --pad-btn-h: 16px;
+  }
+
+  .app {
+    max-width: 100%;
+    width: 100%;
+    height: 100vh;
+    min-height: 100vh;
+    padding-top: 24px;
+    padding-inline: 16px;
+    padding-bottom: clamp(12px, 2.5vh, 24px);
+    justify-content: flex-start;
+    align-items: stretch;
+    overflow-y: auto;
+    margin-inline: 0;
+  }
+}
+
+@media (prefers-contrast: more) {
+  :root {
+    --fade-card: var(--ink-900);
+    --muted: #D0D0D0;
+  }
+}

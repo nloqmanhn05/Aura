@@ -1,0 +1,169 @@
+/* ==========================================================================
+   Navigation Rail / Sidebar Styles
+   ========================================================================== */
+
+.shell {
+  min-height: 100dvh;
+}
+
+.rail {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  padding: 16px 12px;
+  background: var(--card-bg);
+  border-right: 1px solid var(--card-border);
+}
+
+.rail[hidden] {
+  display: none;
+}
+
+.rail-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  min-height: 40px;
+}
+
+.rail-brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+  padding: 0 6px;
+  font-weight: 700;
+  font-size: var(--fs-title-s);
+}
+
+.rail-logo {
+  width: 24px;
+  height: auto;
+  flex: none;
+}
+
+.rail-nav,
+.rail-sec {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.rail-sec {
+  margin-top: auto;
+  padding-top: 12px;
+  border-top: 1px solid var(--card-border);
+}
+
+.rail-link {
+  width: 100%;
+  min-height: 40px;
+  padding: 8px 10px;
+  border: 0;
+  border-radius: 8px;
+  background: transparent;
+  color: var(--muted);
+  font: inherit;
+  font-size: var(--fs-body-s);
+  font-weight: 500;
+  text-align: left;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  cursor: pointer;
+  transition: background 0.15s, color 0.15s;
+}
+
+.rail-link .ic {
+  font-size: 20px;
+  flex: none;
+}
+
+.rail-lbl {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.rail-link:hover {
+  background: var(--btn-hover);
+  color: var(--text);
+}
+
+.rail-link[aria-current="page"] {
+  background: var(--lime-500);
+  color: var(--on-lime);
+  font-weight: 600;
+}
+
+.rail-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 45;
+  background: rgba(0, 0, 0, 0.45);
+}
+
+@media (max-width: 959px) {
+  .rail {
+    position: fixed;
+    top: 0;
+    left: 0;
+    bottom: 0;
+    z-index: 50;
+    width: 248px;
+    transform: translateX(-100%);
+    transition: transform 0.22s var(--ease);
+  }
+
+  .shell.rail-open .rail {
+    transform: translateX(0);
+  }
+
+  .rail-collapse-btn {
+    display: none;
+  }
+}
+
+@media (min-width: 960px) {
+  .shell.has-rail {
+    display: grid;
+    grid-template-columns: 232px minmax(0, 1fr);
+    align-items: start;
+    transition: grid-template-columns 0.2s var(--ease);
+  }
+
+  .shell.has-rail.rail-collapsed {
+    grid-template-columns: 68px minmax(0, 1fr);
+  }
+
+  .rail {
+    position: sticky;
+    top: 0;
+    height: 100dvh;
+  }
+
+  .shell.rail-collapsed .rail {
+    padding: 16px 10px;
+  }
+
+  .shell.rail-collapsed .rail-head {
+    justify-content: center;
+  }
+
+  .shell.rail-collapsed .rail-brand,
+  .shell.rail-collapsed .rail-lbl {
+    display: none;
+  }
+
+  .shell.rail-collapsed .rail-link {
+    justify-content: center;
+    padding: 8px;
+  }
+
+  .rail-mobile-btn,
+  .rail-close-btn,
+  .rail-backdrop {
+    display: none !important;
+  }
+}

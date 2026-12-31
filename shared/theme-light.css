@@ -1,0 +1,86 @@
+/* ==========================================================================
+   Light Theme Overrides (Loaded last so cascade order is preserved)
+   ========================================================================== */
+
+:root[data-theme="light"] {
+  color-scheme: light;
+  --lime-500: #09090B;
+  --lime-400: #27272A;
+  --lime-100: #E4E4E7;
+  --on-lime: #FFFFFF;
+  --ink-950: #FFFFFF;
+  --ink-900: #FAFAFA;
+  --ink-800: #F4F4F5;
+  --ink-600: #D4D4D8;
+  --gray-500: #A1A1AA;
+  --text: #09090B;
+  --muted: #52525B;
+  --fade-card: #FFFFFF;
+  --card-bg: #FFFFFF;
+  --card-border: #E4E4E7;
+  --card-shadow: none;
+  --btn-bg: #FFFFFF;
+  --btn-hover: #F4F4F5;
+  --btn-shadow: none;
+  --warn: #C62828;
+  --accent-ink: #09090B;
+  --c1: #1447E6;
+  --c2: #2B7FFF;
+  --c3: #155DFC;
+  --c4: #51A2FF;
+  --c5: #8EC5FF;
+  --c6: #60A5FA;
+  --c7: #3B82F6;
+  --c8: #93C5FD;
+}
+
+:root[data-theme="light"] .rail-logo,
+:root[data-theme="light"] .logo {
+  filter: brightness(0);
+}
+
+:root[data-theme="light"] :is(.steps li .ic, .why .ic, .amt b, .row .v span) {
+  color: var(--accent-ink);
+}
+
+:root[data-theme="light"] .why {
+  border-left-color: var(--accent-ink);
+}
+
+:root[data-theme="light"] .rule.on {
+  border-color: var(--accent-ink);
+}
+
+:root[data-theme="light"] :is(button:focus-visible, input:focus-visible, select.fld:focus-visible) {
+  outline-color: var(--text);
+}
+
+:root[data-theme="light"] .amt:focus-within {
+  border-color: var(--accent-ink);
+  box-shadow: none;
+}
+
+:root[data-theme="light"] .bar i.on {
+  background: var(--lime-500);
+}
+
+:root[data-theme="light"] :is(.btn:not(.ghost):not(.danger), .icon-btn.accent, .pick[aria-pressed="true"]) {
+  background: #09090B;
+  border-color: #09090B;
+  color: #FFFFFF;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  :root[data-theme="light"] :is(.btn:not(.ghost):not(.danger):not(:disabled), .icon-btn.accent:not(:disabled), .pick[aria-pressed="true"]):hover {
+    background: #27272A;
+    border-color: #27272A;
+  }
+}
+
+@media (prefers-contrast: more) {
+  :root[data-theme="light"] {
+    --muted: #27272A;
+    --fade-card: #FFFFFF;
+    --ink-600: #71717A;
+  }
+}

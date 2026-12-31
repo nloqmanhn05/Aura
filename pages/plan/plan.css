@@ -1,0 +1,177 @@
+/* ==========================================================================
+   Page Styles: Plan Hub & Rule Picker
+   ========================================================================== */
+
+.app.wide {
+  --hub-gutter: 12px;
+  --hub-pad: clamp(14px, 1.2vw + 10px, 24px);
+  --hub-inset: clamp(10px, 0.8vw + 6px, 16px);
+  max-width: none;
+  margin-inline: 0;
+  padding-left: max(var(--hub-gutter), env(safe-area-inset-left));
+  padding-right: max(var(--hub-gutter), env(safe-area-inset-right));
+}
+
+.hub {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: var(--gap-section);
+  min-width: 0;
+}
+
+.hub-top {
+  margin: 0;
+}
+
+.hub .top h2 {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.picks-bar {
+  display: flex;
+  align-items: center;
+  gap: var(--gap-tight);
+  min-width: 0;
+}
+
+.picks {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  align-items: center;
+  gap: var(--gap-tight);
+  overflow-x: auto;
+  scrollbar-width: thin;
+  padding-bottom: 2px;
+  scroll-snap-type: x proximity;
+}
+
+.pick {
+  flex: 0 0 auto;
+  scroll-snap-align: start;
+  white-space: nowrap;
+  min-height: 44px;
+  padding: 0 var(--space-3);
+  border: 1px solid var(--card-border);
+  border-radius: var(--r-btn);
+  background: var(--btn-bg);
+  box-shadow: var(--btn-shadow);
+  color: var(--text);
+  font: inherit;
+  font-size: var(--fs-body-s);
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.18s, border-color 0.18s;
+}
+
+.pick[aria-pressed="true"] {
+  background: var(--lime-500);
+  border-color: var(--lime-500);
+  color: var(--on-lime);
+}
+
+.icon-btn.pick-add {
+  border-radius: 50%;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .pick[aria-pressed="false"]:hover {
+    color: var(--text);
+    border-color: var(--gray-500);
+  }
+}
+
+#tab-body {
+  display: flex;
+  flex-direction: column;
+  gap: var(--gap-section);
+  min-width: 0;
+}
+
+.hub-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--gap-section);
+}
+
+.detail-title {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--gap-tight);
+}
+
+.detail-title h2 {
+  margin: 0;
+  font-size: var(--fs-title-m);
+  font-weight: 700;
+  line-height: 1.1;
+  font-variant-numeric: tabular-nums;
+}
+
+.detail-title .card-acts {
+  gap: 8px;
+}
+
+.detail-title .icon-btn {
+  width: 34px;
+  height: 34px;
+}
+
+.detail-title .icon-btn .ic {
+  font-size: 18px;
+}
+
+.hub-foot {
+  display: flex;
+  flex-direction: column;
+  gap: var(--gap-tight);
+}
+
+.hub .detail {
+  container-type: inline-size;
+  padding: var(--hub-pad);
+}
+
+.hub .row {
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: var(--gap-tight) var(--gap-stack);
+}
+
+.hub .row .n span {
+  margin-top: 2px;
+}
+
+@container (max-width: 400px) {
+  .hub .row {
+    grid-template-columns: minmax(0, 1fr);
+    align-items: start;
+  }
+
+  .hub .row .v {
+    grid-column: 1;
+    display: flex;
+    align-items: baseline;
+    gap: 8px;
+    justify-self: start;
+    text-align: left;
+  }
+}
+
+@media (max-width: 479px) {
+  .hub .detail-head h2 {
+    font-size: var(--fs-title-s);
+  }
+}
+
+@media (min-width: 1024px) {
+  .app.wide {
+    padding-top: clamp(16px, 3vh, 32px);
+  }
+}

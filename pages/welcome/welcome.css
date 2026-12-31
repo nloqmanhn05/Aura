@@ -1,0 +1,103 @@
+/* ==========================================================================
+   Page Styles: Welcome Screen
+   ========================================================================== */
+
+.welcome {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: var(--gap-screen);
+  justify-content: space-between;
+}
+
+.welcome-actions {
+  display: flex;
+  flex-direction: column;
+  gap: var(--gap-tight);
+  width: 100%;
+}
+
+.hero {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: var(--gap-section);
+}
+
+.logo {
+  width: clamp(72px, 8vw, 96px);
+  height: auto;
+  aspect-ratio: 617 / 555;
+  margin: 0;
+  display: block;
+}
+
+.steps {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: var(--gap-tight);
+}
+
+.steps li {
+  display: flex;
+  align-items: center;
+  gap: var(--gap-icon-label);
+  font-size: var(--fs-body-s);
+  color: var(--muted);
+}
+
+.steps li .ic {
+  color: var(--lime-500);
+  font-size: 1.25em;
+}
+
+@media (min-width: 1024px) {
+  .welcome {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    width: 100%;
+    max-width: 100%;
+    margin: 0;
+  }
+
+  .welcome .hero {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 16px;
+    max-width: 640px;
+  }
+
+  .welcome .logo {
+    width: 72px;
+  }
+
+  .welcome h1 {
+    font-size: 2.5rem;
+    line-height: 1.1;
+  }
+
+  .welcome .steps {
+    gap: 12px;
+  }
+
+  .welcome .steps li {
+    font-size: 0.95rem;
+  }
+
+  .welcome-actions {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    width: 100%;
+    max-width: 100%;
+    margin-top: auto;
+  }
+}

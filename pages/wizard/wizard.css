@@ -1,0 +1,257 @@
+/* ==========================================================================
+   Page Styles: Custom Split Wizard
+   ========================================================================== */
+
+.quiz-wrap {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: var(--gap-tight);
+}
+
+.wiz-body {
+  display: flex;
+  flex-direction: column;
+  gap: var(--gap-section);
+  min-width: 0;
+}
+
+.wiz .result-actions {
+  margin-top: auto;
+  padding-top: var(--gap-tight);
+}
+
+.wiz-block {
+  display: flex;
+  flex-direction: column;
+  gap: var(--gap-tight);
+}
+
+.wiz-sub {
+  margin: 0;
+  font-size: var(--fs-body-s);
+  font-weight: 600;
+  color: var(--muted);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.wiz-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--gap-tight);
+}
+
+.wiz-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 40px;
+  padding: 0 var(--space-3);
+  border: 1.5px dashed var(--ink-600);
+  border-radius: var(--r-pill);
+  background: transparent;
+  color: var(--text);
+  font: inherit;
+  font-size: var(--fs-body-s);
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.wiz-chip .ic {
+  font-size: 18px;
+}
+
+.wiz-chip.locked {
+  border-style: solid;
+  border-color: var(--ink-800);
+  background: var(--ink-900);
+  cursor: default;
+}
+
+.wiz-chip.locked .ic {
+  font-size: 16px;
+  color: var(--muted);
+}
+
+@media (hover: hover) {
+  .wiz-chip:not(.locked):hover {
+    border-color: var(--lime-500);
+  }
+}
+
+.wiz-cat {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  min-height: 44px;
+  padding: 0 6px 0 var(--space-3);
+  border: 1px solid var(--card-border);
+  border-radius: var(--r-input);
+  background: var(--ink-950);
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.wiz-cat:focus-within {
+  border-color: var(--lime-500);
+}
+
+.wiz-cat .fld {
+  min-height: 42px;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+}
+
+.wiz-cat .fld:focus,
+.wiz-cat .fld:focus-visible {
+  outline: none;
+  box-shadow: none;
+}
+
+.wiz-cat .icon-btn {
+  width: 30px;
+  height: 30px;
+  font-size: 1rem;
+}
+
+.wiz-add {
+  align-self: flex-start;
+}
+
+.wiz-left {
+  margin: 0;
+  font-size: var(--fs-title-m);
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  color: var(--text);
+}
+
+.wiz-left.ok {
+  color: var(--accent-ink);
+}
+
+.wiz-left.warn {
+  color: var(--warn);
+}
+
+.wiz-rows {
+  display: flex;
+  flex-direction: column;
+  gap: var(--gap-tight);
+}
+
+.wiz-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: var(--gap-stack);
+}
+
+.wiz-name {
+  min-width: 0;
+  overflow-wrap: anywhere;
+  font-weight: 600;
+}
+
+.split-input {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 44px;
+  padding: 0 var(--space-3);
+  border: 1px solid var(--card-border);
+  border-radius: var(--r-input);
+  background: var(--ink-950);
+}
+
+.split-input:focus-within {
+  border-color: var(--accent-ink);
+}
+
+.split-input input {
+  width: 4ch;
+  min-width: 0;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--text);
+  font: inherit;
+  font-weight: 600;
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+  -moz-appearance: textfield;
+  appearance: textfield;
+}
+
+.split-input input::-webkit-outer-spin-button,
+.split-input input::-webkit-inner-spin-button {
+  -webkit-appearance: none;
+  margin: 0;
+}
+
+.split-input input:focus,
+.split-input input:focus-visible {
+  outline: none;
+}
+
+.split-input b {
+  color: var(--accent-ink);
+}
+
+.wiz-body .detail {
+  padding: 0;
+  background: none;
+  border: 0;
+  box-shadow: none;
+}
+
+@media (min-width: 1024px) {
+  .quiz-wrap {
+    flex: 1;
+    max-width: 100%;
+    width: 100%;
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+  }
+
+  .quiz-wrap .top {
+    width: 100%;
+    margin: 0;
+  }
+
+  .split-quiz,
+  .split.split-quiz {
+    flex: 1;
+    display: grid;
+    grid-template-columns: minmax(360px, 460px) 1fr;
+    align-items: start;
+    gap: clamp(24px, 4vw, 56px);
+    width: 100%;
+    max-width: 100%;
+    margin: 0;
+  }
+
+  .split-quiz .intro {
+    position: static;
+    gap: 14px;
+  }
+
+  .split-quiz .intro h2 {
+    font-size: 1.5rem;
+    line-height: 1.2;
+  }
+
+  .split-quiz .panel {
+    width: 100%;
+    max-width: 100%;
+    gap: 12px;
+  }
+
+  .split-quiz .spacer {
+    display: none;
+  }
+}
