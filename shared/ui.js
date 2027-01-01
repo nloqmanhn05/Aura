@@ -36,8 +36,8 @@ const iconButton = (ic, label, attrs = "", cls = "") =>
 const cardHead = (title, actions = "") =>
   `<div class="card-head"><h3>${title}</h3>${actions ? `<div class="card-acts">${actions}</div>` : ""}</div>`;
 
-/** Pie wedge SVG path helper (center 180,135; r=82). */
-function donutArcPath(startAngle, endAngle, r = 82, cx = 180, cy = 135) {
+/** Pie wedge SVG path helper (center 130,130; r=120). */
+function donutArcPath(startAngle, endAngle, r = 120, cx = 130, cy = 130) {
   const rad = deg => ((deg - 90) * Math.PI) / 180;
   const x1 = cx + r * Math.cos(rad(startAngle));
   const y1 = cy + r * Math.sin(rad(startAngle));
@@ -47,13 +47,15 @@ function donutArcPath(startAngle, endAngle, r = 82, cx = 180, cy = 135) {
   return `M ${cx} ${cy} L ${x1} ${y1} A ${r} ${r} 0 ${large} 1 ${x2} ${y2} Z`;
 }
 
-/** SVG pie chart with outer percentage labels (ChartPieLabel style). */
+/** SVG pie chart showing budget split partitions (optionally with outer labels). */
 function donutHTML(slices, centerTop, centerSub = "", opts = {}) {
-  const cx = 180;
-  const cy = 135;
-  const r = 82;
-  const rLine = 94;
-  const rText = 101;
+  const showLabels = Boolean(opts.showLabels);
+  const cx = showLabels ? 210 : 130;
+  const cy = showLabels ? 140 : 130;
+  const r = showLabels ? 80 : 120;
+  const rLine = 92;
+  const rText = 99;
+  const viewBox = showLabels ? "0 0 420 280" : "0 0 260 260";
 
   const nonZero = slices.filter(s => s.pct > 0);
   const total = nonZero.reduce((sum, s) => sum + s.pct, 0) || 100;
@@ -71,57 +73,40 @@ function donutHTML(slices, centerTop, centerSub = "", opts = {}) {
       ? `<circle cx="${cx}" cy="${cy}" r="${r}" ${common}></circle>`
       : `<path d="${donutArcPath(angle, angle + sweep, r, cx, cy)}" ${common}></path>`);
 
-    const midAngle = angle + sweep / 2;
-    const rad = ((midAngle - 90) * Math.PI) / 180;
-    const cosA = Math.cos(rad);
-    const sinA = Math.sin(rad);
-    const x1 = (cx + r * cosA).toFixed(1);
-    const y1 = (cy + r * sinA).toFixed(1);
-    const x2 = (cx + rLine * cosA).toFixed(1);
-    const y2 = (cy + rLine * sinA).toFixed(1);
-    const tx = (cx + rText * cosA).toFixed(1);
-    const ty = (cy + rText * sinA).toFixed(1);
-    const anchor = Math.abs(cosA) < 0.15 ? "middle" : cosA > 0 ? "start" : "end";
+    if (showLabels) {
+      const midAngle = angle + sweep / 2;
+      const rad = ((midAngle - 90) * Math.PI) / 180;
+      const cosA = Math.cos(rad);
+      const sinA = Math.sin(rad);
+      const x1 = (cx + r * cosA).toFixed(1);
+      const y1 = (cy + r * sinA).toFixed(1);
+      const x2 = (cx + rLine * cosA).toFixed(1);
+      const y2 = (cy + rLine * sinA).toFixed(1);
+      const tx = (cx + rText * cosA).toFixed(1);
+      const ty = (cy + rText * sinA).toFixed(1);
+      const anchor = Math.abs(cosA) < 0.15 ? "middle" : cosA > 0 ? "start" : "end";
+      const shortLabel = s.label.length > 16 ? `${s.label.slice(0, 15)}…` : s.label;
 
-    labels.push(`
-      <g class="donut-label-group" data-slice-idx="${idx}">
-        <line class="donut-label-line" x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="var(${s.color})"></line>
-        <text class="donut-label-text" x="${tx}" y="${ty}" text-anchor="${anchor}" dominant-baseline="central">${s.pct}%</text>
-      </g>`);
+      labels.push(`
+        <g class="donut-label-group" data-slice-idx="${idx}">
+          <line class="donut-label-line" x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="var(${s.color})"></line>
+          <text class="donut-label-text" x="${tx}" y="${ty}" text-anchor="${anchor}" dominant-baseline="central">
+            <tspan x="${tx}" dy="-0.35em">${esc(shortLabel)}</tspan>
+            <tspan x="${tx}" dy="1.15em" class="donut-label-pct">${s.pct}%</tspan>
+          </text>
+        </g>`);
+    }
 
     angle += sweep;
   });
 
-  const chartSvg = `
-    <div class="donut-wrap">
-      <svg class="donut" viewBox="0 0 360 270" role="img" aria-label="${esc(centerTop)} ${esc(centerSub)}">
+  return `
+    <div class="donut-wrap${showLabels ? " has-labels" : ""}">
+      <svg class="donut" viewBox="${viewBox}" role="img" aria-label="${esc(centerTop)} ${esc(centerSub)}">
         ${arcs.join("")}
         ${labels.join("")}
       </svg>
       <div class="donut-tip" hidden></div>
-    </div>`;
-
-  if (!opts.card) return chartSvg;
-
-  const headHtml = opts.title || opts.description
-    ? `<div class="pie-card-head">
-        ${opts.title ? `<h3 class="pie-card-title">${esc(opts.title)}</h3>` : ""}
-        ${opts.description ? `<p class="pie-card-desc">${esc(opts.description)}</p>` : ""}
-      </div>`
-    : "";
-
-  const footHtml = opts.footerLead || opts.footerSub
-    ? `<div class="pie-card-foot">
-        ${opts.footerLead ? `<div class="pie-card-lead"><span>${esc(opts.footerLead)}</span>${icon(opts.footerIcon || "trending_up")}</div>` : ""}
-        ${opts.footerSub ? `<div class="pie-card-sub">${esc(opts.footerSub)}</div>` : ""}
-      </div>`
-    : "";
-
-  return `
-    <div class="pie-card">
-      ${headHtml}
-      <div class="pie-card-body">${chartSvg}</div>
-      ${footHtml}
     </div>`;
 }
 

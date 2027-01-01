@@ -136,19 +136,10 @@ function wizPercentHTML() {
 
 function wizReviewHTML() {
   const cats = wizCats();
-  const topCat = [...cats].sort((a, b) => (parsePct(b.pct) ?? 0) - (parsePct(a.pct) ?? 0))[0];
-  const topPct = topCat ? (parsePct(topCat.pct) ?? 0) : 0;
   const donut = donutHTML(
     cats.map(c => ({ label: c.name, pct: parsePct(c.pct) ?? 0, color: c.color })),
     cats.map(c => parsePct(c.pct) ?? 0).join("/"),
-    "100%",
-    {
-      card: true,
-      title: "Allocation Split",
-      description: `Custom · ${cats.length} categories`,
-      footerLead: topCat ? `Largest share: ${topCat.name} (${topPct}%)` : "",
-      footerSub: `Showing 100% split across ${cats.length} categories`
-    }
+    "100%"
   );
   const rows = cats.map(c => `
     <div class="row">
