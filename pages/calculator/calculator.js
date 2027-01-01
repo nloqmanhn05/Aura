@@ -90,7 +90,8 @@ function renderDetailBreakdown() {
       amt: formatCurrency((state.income * p[1]) / 100)
     })),
     formatCurrency(state.income),
-    "per month"
+    "per month",
+    { showLabels: true }
   );
 
   if (!detailBox.querySelector(".donut")) {
