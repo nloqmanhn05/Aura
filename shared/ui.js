@@ -143,7 +143,7 @@ app.addEventListener("pointerout", e => {
   if (tip) tip.hidden = true;
 });
 
-/** Searchable Combobox HTML */
+/** Select-only Dropdown HTML */
 function comboboxHTML(path, map, current, label) {
   const id = `cbx-${path.replace(/[^a-z0-9]/gi, "-")}`;
   const currentLabel = has(map, current) ? map[current] : "";
@@ -154,52 +154,29 @@ function comboboxHTML(path, map, current, label) {
     </button>`).join("");
   return `
     <div class="cbx" data-cbx="${esc(path)}">
-      <input type="text" class="fld cbx-input" role="combobox" autocomplete="off"
-        aria-expanded="false" aria-controls="${id}-list" aria-autocomplete="list"
-        aria-label="${esc(label)}" title="${esc(label)}" placeholder="${esc(label)}"
-        value="${esc(currentLabel)}" data-cbx-input>
-      <button type="button" class="cbx-trigger" tabindex="-1" aria-label="Toggle ${esc(label)}" data-cbx-toggle>
-        ${icon("expand_more")}
+      <button type="button" class="fld cbx-input cbx-select" role="combobox"
+        aria-haspopup="listbox" aria-expanded="false" aria-controls="${id}-list"
+        aria-label="${esc(label)}" title="${esc(label)}" data-cbx-toggle>
+        <span class="cbx-val" data-cbx-val-label>${esc(currentLabel || label)}</span>
       </button>
+      <span class="cbx-trigger" aria-hidden="true">${icon("expand_more")}</span>
       <div class="cbx-pop" hidden>
         <div class="cbx-list" role="listbox" id="${id}-list">${items}</div>
-        <div class="cbx-empty" hidden>No items found.</div>
       </div>
     </div>`;
 }
 
-function cbxRestore(cbx) {
-  const input = cbx.querySelector("[data-cbx-input]");
-  const selected = cbx.querySelector(".cbx-item.is-selected");
-  if (input && selected) input.value = selected.dataset.cbxLabel || "";
-}
-
-function cbxFilter(cbx, query) {
-  const q = query.trim().toLowerCase();
-  const items = Array.from(cbx.querySelectorAll(".cbx-item"));
-  let shown = 0;
-  items.forEach(item => {
-    const match = !q || (item.dataset.cbxLabel || "").toLowerCase().includes(q);
-    item.hidden = !match;
-    item.classList.remove("is-active");
-    if (match) shown++;
-  });
-  const empty = cbx.querySelector(".cbx-empty");
-  if (empty) empty.hidden = shown > 0;
-}
-
-function cbxClose(cbx, restore = true) {
+function cbxClose(cbx) {
   if (!cbx.classList.contains("open")) return;
   cbx.classList.remove("open");
   cbx.querySelector(".cbx-pop").hidden = true;
-  cbx.querySelector("[data-cbx-input]")?.setAttribute("aria-expanded", "false");
+  cbx.querySelector("[data-cbx-toggle]")?.setAttribute("aria-expanded", "false");
   cbx.querySelectorAll(".cbx-item.is-active").forEach(el => el.classList.remove("is-active"));
-  if (restore) cbxRestore(cbx);
 }
 
 function cbxCloseAll(except = null) {
   app.querySelectorAll(".cbx.open").forEach(cbx => {
-    if (cbx !== except) cbxClose(cbx, true);
+    if (cbx !== except) cbxClose(cbx);
   });
 }
 
@@ -208,8 +185,7 @@ function cbxOpen(cbx) {
   if (!cbx.classList.contains("open")) {
     cbx.classList.add("open");
     cbx.querySelector(".cbx-pop").hidden = false;
-    cbx.querySelector("[data-cbx-input]")?.setAttribute("aria-expanded", "true");
-    cbxFilter(cbx, "");
+    cbx.querySelector("[data-cbx-toggle]")?.setAttribute("aria-expanded", "true");
   }
 }
 
@@ -224,39 +200,20 @@ function cbxSelect(cbx, item) {
     const check = el.querySelector(".cbx-check");
     if (check) check.textContent = isSel ? "check" : "";
   });
-  const input = cbx.querySelector("[data-cbx-input]");
-  if (input) input.value = label;
+  const valEl = cbx.querySelector("[data-cbx-val-label]");
+  if (valEl) valEl.textContent = label;
   setPath(path, val);
   save();
   refreshOutputs();
-  cbxClose(cbx, false);
+  cbxClose(cbx);
 }
-
-app.addEventListener("focusin", e => {
-  const input = e.target.closest("[data-cbx-input]");
-  if (!input) return;
-  const cbx = input.closest(".cbx");
-  cbxOpen(cbx);
-  input.select();
-});
-
-app.addEventListener("input", e => {
-  const input = e.target.closest("[data-cbx-input]");
-  if (!input) return;
-  const cbx = input.closest(".cbx");
-  cbxOpen(cbx);
-  cbxFilter(cbx, input.value);
-});
 
 app.addEventListener("click", e => {
   const toggle = e.target.closest("[data-cbx-toggle]");
   if (toggle) {
     const cbx = toggle.closest(".cbx");
-    if (cbx.classList.contains("open")) cbxClose(cbx, true);
-    else {
-      cbxOpen(cbx);
-      cbx.querySelector("[data-cbx-input]")?.focus();
-    }
+    if (cbx.classList.contains("open")) cbxClose(cbx);
+    else cbxOpen(cbx);
     return;
   }
   const item = e.target.closest(".cbx-item");
@@ -264,13 +221,13 @@ app.addEventListener("click", e => {
 });
 
 app.addEventListener("keydown", e => {
-  const input = e.target.closest("[data-cbx-input]");
-  if (!input) return;
-  const cbx = input.closest(".cbx");
+  const toggle = e.target.closest("[data-cbx-toggle]");
+  if (!toggle) return;
+  const cbx = toggle.closest(".cbx");
   const visible = Array.from(cbx.querySelectorAll(".cbx-item")).filter(el => !el.hidden);
   if (e.key === "Escape") {
-    cbxClose(cbx, true);
-    input.blur();
+    cbxClose(cbx);
+    toggle.blur();
   } else if (e.key === "ArrowDown" || e.key === "ArrowUp") {
     e.preventDefault();
     cbxOpen(cbx);

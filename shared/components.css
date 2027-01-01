@@ -629,6 +629,22 @@ select.fld:focus-visible {
   padding-right: 38px;
 }
 
+.cbx-select {
+  display: flex;
+  align-items: center;
+  width: 100%;
+  text-align: left;
+  cursor: pointer;
+}
+
+.cbx-val {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
 .cbx-trigger {
   position: absolute;
   top: 50%;
@@ -643,7 +659,7 @@ select.fld:focus-visible {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  cursor: pointer;
+  pointer-events: none;
   padding: 0;
 }
 
