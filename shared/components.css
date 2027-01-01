@@ -543,13 +543,13 @@ select.fld:focus-visible {
 }
 
 .donut-wrap.has-labels {
-  width: min(360px, 100%);
-  aspect-ratio: 3 / 2;
+  width: min(340px, 92vw);
+  aspect-ratio: 340 / 280;
 }
 
 @container (min-width: 560px) {
   .donut-layout:has(.donut-wrap.has-labels) {
-    grid-template-columns: minmax(300px, 360px) minmax(0, 1fr);
+    grid-template-columns: minmax(280px, 340px) minmax(0, 1fr);
   }
 }
 
@@ -579,19 +579,14 @@ select.fld:focus-visible {
 }
 
 .donut-label-line {
-  stroke-width: 1.25;
-  stroke-opacity: 0.75;
+  stroke-width: 1.5;
+  stroke-opacity: 0.85;
 }
 
 .donut-label-text {
   fill: var(--text);
   font-family: inherit;
-  font-size: 11px;
-  font-weight: 600;
-}
-
-.donut-label-pct {
-  fill: var(--muted);
+  font-size: 13px;
   font-weight: 500;
   font-variant-numeric: tabular-nums;
 }

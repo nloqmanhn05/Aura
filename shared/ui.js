@@ -50,12 +50,12 @@ function donutArcPath(startAngle, endAngle, r = 120, cx = 130, cy = 130) {
 /** SVG pie chart showing budget split partitions (optionally with outer labels). */
 function donutHTML(slices, centerTop, centerSub = "", opts = {}) {
   const showLabels = Boolean(opts.showLabels);
-  const cx = showLabels ? 210 : 130;
+  const cx = showLabels ? 170 : 130;
   const cy = showLabels ? 140 : 130;
-  const r = showLabels ? 80 : 120;
-  const rLine = 92;
-  const rText = 99;
-  const viewBox = showLabels ? "0 0 420 280" : "0 0 260 260";
+  const r = showLabels ? 92 : 120;
+  const rLine = 104;
+  const rText = 112;
+  const viewBox = showLabels ? "0 0 340 280" : "0 0 260 260";
 
   const nonZero = slices.filter(s => s.pct > 0);
   const total = nonZero.reduce((sum, s) => sum + s.pct, 0) || 100;
@@ -85,15 +85,11 @@ function donutHTML(slices, centerTop, centerSub = "", opts = {}) {
       const tx = (cx + rText * cosA).toFixed(1);
       const ty = (cy + rText * sinA).toFixed(1);
       const anchor = Math.abs(cosA) < 0.15 ? "middle" : cosA > 0 ? "start" : "end";
-      const shortLabel = s.label.length > 16 ? `${s.label.slice(0, 15)}…` : s.label;
 
       labels.push(`
         <g class="donut-label-group" data-slice-idx="${idx}">
           <line class="donut-label-line" x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="var(${s.color})"></line>
-          <text class="donut-label-text" x="${tx}" y="${ty}" text-anchor="${anchor}" dominant-baseline="central">
-            <tspan x="${tx}" dy="-0.35em">${esc(shortLabel)}</tspan>
-            <tspan x="${tx}" dy="1.15em" class="donut-label-pct">${s.pct}%</tspan>
-          </text>
+          <text class="donut-label-text" x="${tx}" y="${ty}" text-anchor="${anchor}" dominant-baseline="central">${s.pct}%</text>
         </g>`);
     }
 
