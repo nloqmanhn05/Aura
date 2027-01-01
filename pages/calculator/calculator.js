@@ -82,6 +82,9 @@ function renderDetailBreakdown() {
   const listBox = document.getElementById("calc-list");
   if (listBox) listBox.innerHTML = calcListHTML(true);
 
+  const topPart = [...currentRule.parts].sort((a, b) => b[1] - a[1])[0];
+  const topAmt = topPart ? formatCurrency((state.income * topPart[1]) / 100) : "";
+
   const donut = donutHTML(
     currentRule.parts.map(p => ({
       label: p[0],
@@ -90,7 +93,14 @@ function renderDetailBreakdown() {
       amt: formatCurrency((state.income * p[1]) / 100)
     })),
     formatCurrency(state.income),
-    "per month"
+    "per month",
+    {
+      card: true,
+      title: "Monthly Breakdown",
+      description: `${formatCurrency(state.income)} per month`,
+      footerLead: topPart ? `${topPart[0]}: ${topAmt} (${topPart[1]}%)` : "",
+      footerSub: `Showing monthly split across ${currentRule.parts.length} categories`
+    }
   );
 
   if (!detailBox.querySelector(".donut")) {
@@ -107,9 +117,7 @@ function renderDetailBreakdown() {
   } else {
     const heading = detailBox.querySelector("h2");
     if (heading) heading.textContent = currentRule.name;
-    detailBox.querySelectorAll(".donut-arc").forEach((arc, index) => {
-      const part = currentRule.parts[index];
-      if (part) arc.dataset.tipAmt = formatCurrency((state.income * part[1]) / 100);
-    });
+    const layout = detailBox.querySelector(".donut-layout");
+    if (layout) layout.innerHTML = donut;
   }
 }

@@ -14,10 +14,18 @@ function planPicksHTML() {
 
 function planOutHTML() {
   const rule = RULES[state.sel];
+  const topPart = [...rule.parts].sort((a, b) => b[1] - a[1])[0];
   const donut = donutHTML(
     rule.parts.map(p => ({ label: p[0], pct: p[1], color: p[3] })),
     rule.name,
-    "100%"
+    "100%",
+    {
+      card: true,
+      title: "Allocation Split",
+      description: `${rule.tag} · ${rule.parts.length} categories`,
+      footerLead: topPart ? `Largest share: ${topPart[0]} (${topPart[1]}%)` : "",
+      footerSub: `Showing 100% split across ${rule.parts.length} categories`
+    }
   );
 
   const rows = rule.parts.map(part => `
